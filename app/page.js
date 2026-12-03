@@ -1,10 +1,15 @@
 import Confete from "./confete";
 
-export const dynamic = "force-dynamic"; // consulta a API a cada acesso
+// Página estática com revalidação (ISR): a API externa é consultada no máximo 1x/minuto,
+// em vez de bloquear cada acesso.
+export const revalidate = 60;
 
 async function totalDeConteudos() {
   try {
-    const res = await fetch("https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=1", { cache: "no-store" });
+    const res = await fetch("https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=1", {
+      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(3000),
+    });
     const total = Number(res.headers.get("x-pagination-total-rows"));
     return res.ok && Number.isFinite(total) ? total : null;
   } catch {

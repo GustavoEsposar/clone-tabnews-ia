@@ -1,18 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import ReactConfetti from "react-confetti";
+import dynamic from "next/dynamic";
+
+// Carrega react-confetti em chunk separado, só no cliente, fora do bundle inicial.
+// Sem width/height, a lib usa o tamanho da janela e acompanha o resize sozinha.
+const ReactConfetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 export default function Confete() {
-  const [tamanho, setTamanho] = useState(null);
-
-  useEffect(() => {
-    const atualizar = () => setTamanho({ width: innerWidth, height: innerHeight });
-    atualizar();
-    addEventListener("resize", atualizar);
-    return () => removeEventListener("resize", atualizar);
-  }, []);
-
-  if (!tamanho) return null;
-  return <ReactConfetti {...tamanho} recycle={false} numberOfPieces={400} />;
+  return <ReactConfetti recycle={false} numberOfPieces={400} />;
 }
