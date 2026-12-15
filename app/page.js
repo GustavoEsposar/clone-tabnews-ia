@@ -26,7 +26,7 @@ export default async function Page() {
   return (
     <main>
       <Confete />
-      <h1>Em Construção</h1>
+      <h1>Em Manutenção</h1>
       <p className="frase">
         Estamos nesse momento exato reconstruindo o tabnews, um lugar na
         internet para quem trabalha com tecnologia e precisa de consumir
